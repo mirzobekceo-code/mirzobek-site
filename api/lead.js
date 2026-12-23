@@ -39,14 +39,20 @@ module.exports = async (req, res) => {
   ].join('\n');
 
   let tgOk = false;
+  const tgToken = (process.env.TG_BOT_TOKEN || '').trim();
+  const tgChat = (process.env.TG_CHAT_ID || '').trim();
   try {
-    const r = await fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/sendMessage`, {
+    const r = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: process.env.TG_CHAT_ID, text }),
+      body: JSON.stringify({ chat_id: tgChat, text }),
     });
     tgOk = r.ok;
-  } catch (e) {}
+    // Token va lid ma'lumotlari logga yozilmaydi, faqat Telegram javobi
+    if (!r.ok) console.error('Telegram xatosi:', r.status, (await r.json().catch(() => ({}))).description);
+  } catch (e) {
+    console.error('Telegramga ulanib bo\'lmadi:', e.name);
+  }
 
   // 2) Meta Conversions API (sozlangan bo'lsa)
   if (process.env.META_PIXEL_ID && process.env.META_ACCESS_TOKEN) {
