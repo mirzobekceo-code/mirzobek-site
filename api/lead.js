@@ -22,13 +22,18 @@ module.exports = async (req, res) => {
 
   // 1) Telegramga xabar
   const text = [
-    'Yangi ariza (sayt)',
+    b.source === 'kviz' ? 'Yangi ariza (kviz)' : 'Yangi ariza (sayt)',
     '',
     'Ism: ' + name,
     'Telefon: +' + phone,
     'Biznes: ' + (b.business || '-'),
     'Xizmat: ' + (b.service || '-'),
     'Byudjet: ' + (b.budget || '-'),
+    ...(b.source === 'kviz' ? [
+      'Holat: ' + (b.situation || '-'),
+      'Boshlash: ' + (b.start || '-'),
+      'Sarlavha: ' + (b.variant || 'a').toUpperCase(),
+    ] : []),
     '',
     'Kampaniya: ' + (b.utm_campaign || '-'),
     'Reklama: ' + (b.utm_content || '-'),
