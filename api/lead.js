@@ -1,9 +1,9 @@
-// Vercel serverless funksiya: formadagi arizani Telegramga yuboradi
+// Vercel serverless funksiya: formadagi lidni Telegramga yuboradi
 // va Meta Conversions API orqali Lead eventini server tomondan jo'natadi.
 //
 // Vercel > Project > Settings > Environment Variables:
 //   TG_BOT_TOKEN       - @BotFather bergan token
-//   TG_CHAT_ID         - arizalar keladigan chat ID (o'zingizning ID)
+//   TG_CHAT_ID         - lidlar keladigan chat ID (o'zingizning ID)
 //   META_PIXEL_ID      - Pixel ID
 //   META_ACCESS_TOKEN  - Events Manager > Settings > Conversions API > Generate access token
 //   META_TEST_CODE     - (ixtiyoriy) Test Events kodi, sinovdan keyin o'chiring
@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
 
   // 1) Telegramga xabar
   const text = [
-    b.source === 'kviz' ? 'Yangi ariza (kviz)' : 'Yangi ariza (sayt)',
+    b.source === 'kviz' ? 'Yangi lid (kviz)' : 'Yangi lid (sayt)',
     '',
     'Ism: ' + name,
     'Telefon: +' + phone,
@@ -31,7 +31,6 @@ module.exports = async (req, res) => {
     'Byudjet: ' + (b.budget || '-'),
     ...(b.source === 'kviz' ? [
       'Holat: ' + (b.situation || '-'),
-      'Boshlash: ' + (b.start || '-'),
       'Sarlavha: ' + (b.variant || 'a').toUpperCase(),
     ] : []),
     '',
